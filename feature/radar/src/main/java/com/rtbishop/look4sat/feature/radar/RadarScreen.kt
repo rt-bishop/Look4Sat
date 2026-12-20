@@ -194,7 +194,7 @@ private fun RadarScreen(
         if (isVertical) {
             RadarCard(
                 uiState = uiState,
-                isSkyAr = isInlineSkyAr,
+                isSkyAr = isInlineSkyAr && !isFullSkyAr,
                 onToggleSkyAr = { isInlineSkyAr = !isInlineSkyAr },
                 onOpenFullSkyAr = { isFullSkyAr = true },
                 onAction = onAction,
@@ -205,7 +205,7 @@ private fun RadarScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 RadarCard(
                     uiState = uiState,
-                    isSkyAr = isInlineSkyAr,
+                    isSkyAr = isInlineSkyAr && !isFullSkyAr,
                     onToggleSkyAr = { isInlineSkyAr = !isInlineSkyAr },
                     onOpenFullSkyAr = { isFullSkyAr = true },
                     onAction = onAction,

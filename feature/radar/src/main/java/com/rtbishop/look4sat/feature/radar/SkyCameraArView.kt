@@ -76,6 +76,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextMeasurer
@@ -252,6 +253,7 @@ fun SkyArFullDialog(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .keepScreenOn()
                 .background(Color(0xFF060B16))
         ) {
             SkyCameraArContent(
@@ -443,10 +445,16 @@ fun SkyCameraArContent(
 
                 val dAz = shortestAngleDelta(aimAz.toDouble(), satAzDeg)
                 val dEl = satElDeg - aimEl.toDouble()
-                val angErr = hypot(dAz, dEl)
+                val angErr = atan2(
+                    hypot(satView.first.toDouble(), satView.second.toDouble()),
+                    satView.third.toDouble()
+                ) * RAD2DEG_D
                 val isLocked = angErr <= LOCK_THRESHOLD_DEG
 
-                if (satScreen != null) {
+                if (satScreen != null &&
+                    satScreen.x in 0f..size.width &&
+                    satScreen.y in 0f..size.height
+                ) {
                     val satCol = when {
                         isLocked -> Color(0xFF22C55E)
                         satElDeg >= 0.0 -> Color(0xFF38BDF8)
@@ -527,6 +535,7 @@ fun SkyCameraArContent(
                         active = cameraEnabled && hasCameraPerm && uprightSightMode,
                         onClick = {
                             if (!hasCameraPerm) {
+                                uprightSightMode = true
                                 camPermLauncher.launch(Manifest.permission.CAMERA)
                             } else {
                                 uprightSightMode = true
@@ -653,7 +662,12 @@ private fun FullScreenDopplerHud(
                         .clip(RoundedCornerShape(8.dp))
                         .background(Color(0xFF1E293B))
                         .clickable {
-                            if (radios.isNotEmpty()) onSelectRadio(radios[nextIdx].uuid)
+                            if (radios.isNotEmpty()) {
+                                val nextUuid = radios[nextIdx].uuid
+                                if (nextUuid != uiState.transceivers.selectedUuid) {
+                                    onSelectRadio(nextUuid)
+                                }
+                            }
                         }
                         .padding(horizontal = 10.dp, vertical = 7.dp)
                 ) {
@@ -985,12 +999,16 @@ private class Camera2Holder(
 
     private val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as? CameraManager
     private val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager
+    private val lock = Any()
+    @Volatile
+    private var released = false
     private var thread: HandlerThread? = null
     private var handler: Handler? = null
     private var cameraDevice: CameraDevice? = null
     private var captureSession: CameraCaptureSession? = null
     private var previewWidth = 1280
     private var previewHeight = 720
+    private var sensorOrientation = 90
 
     override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
         startCamera(surface, width, height)
@@ -1016,6 +1034,7 @@ private class Camera2Holder(
             } ?: mgr.cameraIdList.firstOrNull() ?: return
 
             val chars = mgr.getCameraCharacteristics(camId)
+            sensorOrientation = chars.get(CameraCharacteristics.SENSOR_ORIENTATION) ?: 90
             val map = chars.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
             val sizes = map?.getOutputSizes(SurfaceTexture::class.java)
             if (!sizes.isNullOrEmpty()) {
@@ -1028,27 +1047,41 @@ private class Camera2Holder(
             surfaceTexture.setDefaultBufferSize(previewWidth, previewHeight)
             configureTransform(viewW, viewH)
 
-            val bgThread = HandlerThread("SkyArCam2").also { it.start() }
-            val bgHandler = Handler(bgThread.looper)
-            thread = bgThread
-            handler = bgHandler
+            val bgHandler: Handler
+            synchronized(lock) {
+                if (released) return
+                val bgThread = HandlerThread("SkyArCam2").also { it.start() }
+                bgHandler = Handler(bgThread.looper)
+                thread = bgThread
+                handler = bgHandler
+            }
 
             mgr.openCamera(
                 camId,
                 object : CameraDevice.StateCallback() {
                     override fun onOpened(camera: CameraDevice) {
-                        cameraDevice = camera
+                        synchronized(lock) {
+                            if (released) {
+                                camera.close()
+                                return
+                            }
+                            cameraDevice = camera
+                        }
                         createPreviewSession(camera, surfaceTexture, bgHandler)
                     }
 
                     override fun onDisconnected(camera: CameraDevice) {
-                        camera.close()
-                        cameraDevice = null
+                        synchronized(lock) {
+                            camera.close()
+                            if (cameraDevice === camera) cameraDevice = null
+                        }
                     }
 
                     override fun onError(camera: CameraDevice, error: Int) {
-                        camera.close()
-                        cameraDevice = null
+                        synchronized(lock) {
+                            camera.close()
+                            if (cameraDevice === camera) cameraDevice = null
+                        }
                     }
                 },
                 bgHandler
@@ -1077,8 +1110,13 @@ private class Camera2Holder(
                 listOf(previewSurface),
                 object : CameraCaptureSession.StateCallback() {
                     override fun onConfigured(session: CameraCaptureSession) {
-                        if (cameraDevice == null) return
-                        captureSession = session
+                        synchronized(lock) {
+                            if (released || cameraDevice !== camera) {
+                                session.close()
+                                return
+                            }
+                            captureSession = session
+                        }
                         try {
                             session.setRepeatingRequest(reqBuilder.build(), null, bgHandler)
                         } catch (_: Exception) {
@@ -1096,29 +1134,39 @@ private class Camera2Holder(
     private fun configureTransform(viewWidth: Int, viewHeight: Int) {
         if (viewWidth <= 0 || viewHeight <= 0) return
         val rotation = displayManager?.getDisplay(Display.DEFAULT_DISPLAY)?.rotation ?: Surface.ROTATION_0
+        val displayDegrees = when (rotation) {
+            Surface.ROTATION_90 -> 90
+            Surface.ROTATION_180 -> 180
+            Surface.ROTATION_270 -> 270
+            else -> 0
+        }
+        val swapDimensions = ((sensorOrientation + displayDegrees) % 180) != 0
+        val orientedW = if (swapDimensions) previewHeight.toFloat() else previewWidth.toFloat()
+        val orientedH = if (swapDimensions) previewWidth.toFloat() else previewHeight.toFloat()
+
         val matrix = Matrix()
         val viewRect = RectF(0f, 0f, viewWidth.toFloat(), viewHeight.toFloat())
-        val bufferRect = RectF(0f, 0f, previewHeight.toFloat(), previewWidth.toFloat())
         val centerX = viewRect.centerX()
         val centerY = viewRect.centerY()
 
         if (rotation == Surface.ROTATION_90 || rotation == Surface.ROTATION_270) {
+            val bufferRect = RectF(0f, 0f, orientedH, orientedW)
             bufferRect.offset(centerX - bufferRect.centerX(), centerY - bufferRect.centerY())
             matrix.setRectToRect(viewRect, bufferRect, Matrix.ScaleToFit.FILL)
             val scale = maxOf(
-                viewHeight.toFloat() / previewHeight.toFloat(),
-                viewWidth.toFloat() / previewWidth.toFloat()
+                viewHeight.toFloat() / orientedH,
+                viewWidth.toFloat() / orientedW
             )
             matrix.postScale(scale, scale, centerX, centerY)
             matrix.postRotate((90 * (rotation - 2)).toFloat(), centerX, centerY)
         } else {
             val scale = maxOf(
-                viewWidth.toFloat() / previewHeight.toFloat(),
-                viewHeight.toFloat() / previewWidth.toFloat()
+                viewWidth.toFloat() / orientedW,
+                viewHeight.toFloat() / orientedH
             )
             matrix.setScale(
-                (previewHeight.toFloat() * scale) / viewWidth.toFloat(),
-                (previewWidth.toFloat() * scale) / viewHeight.toFloat(),
+                (orientedW * scale) / viewWidth.toFloat(),
+                (orientedH * scale) / viewHeight.toFloat(),
                 centerX,
                 centerY
             )
@@ -1130,18 +1178,21 @@ private class Camera2Holder(
     }
 
     fun release() {
-        try {
-            captureSession?.close()
-        } catch (_: Exception) {
+        synchronized(lock) {
+            released = true
+            try {
+                captureSession?.close()
+            } catch (_: Exception) {
+            }
+            captureSession = null
+            try {
+                cameraDevice?.close()
+            } catch (_: Exception) {
+            }
+            cameraDevice = null
+            thread?.quitSafely()
+            thread = null
+            handler = null
         }
-        captureSession = null
-        try {
-            cameraDevice?.close()
-        } catch (_: Exception) {
-        }
-        cameraDevice = null
-        thread?.quitSafely()
-        thread = null
-        handler = null
     }
 }
