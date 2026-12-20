@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="btn_accept">Aceitar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="empty_list_message">Nenhum dado para exibir</string>
+
+    <!-- Navigation -->
+    <string name="nav_sat">Satélites</string>
+    <string name="nav_pass">Passagens</string>
+    <string name="nav_radar">Radar</string>
+    <string name="nav_map">Mapa</string>
+    <string name="nav_prefs">Ajustes</string>
+
+    <!-- Satellites screen -->
+    <string name="sat_type_hint">Modos: %s</string>
+    <string name="sat_type_title">Selecionar modos</string>
+    <string name="sat_search_hint">ID - Nome</string>
+    <string name="sat_search_clear">Limpar</string>
+    <string name="sat_clear_all">Limpar tudo</string>
+    <string name="sat_select_all">Selecionar tudo</string>
+    <string name="sat_group_selected">Selecionados</string>
+    <string name="sat_group_available">Disponíveis</string>
+    <string name="sat_group_selected_count">Selecionados (%1$d)</string>
+    <string name="sat_group_available_count">Disponíveis (%1$d)</string>
+    <string name="sat_empty_list_message">Verifique se sua busca está correta e se o banco de dados foi atualizado</string>
+    <string name="sat_warning_title">Atenção\!</string>
+    <string name="sat_warning_message">
+        Existem mais de 9000 satélites listados neste aplicativo.
+        Não faz sentido rastrear todos ao mesmo tempo.
+        \n\nProcure sempre filtrar a lista apenas para os satélites
+        de seu interesse usando a busca e o seletor de modos.</string>
+
+    <!-- Passes screen -->
+    <string name="pass_filter_title">Filtrar passagens</string>
+    <string name="pass_filter_elev">Elevação mínima</string>
+    <string name="pass_filter_hours">Horas à frente</string>
+    <string name="pass_filter_aos_time">Janela AOS</string>
+    <string name="pass_filter_invert_time">Inverter janela AOS</string>
+    <string name="pass_filter_deep_space">Espaço profundo (período &gt;225min)</string>
+    <string name="pass_modes_title">Selecionar modos</string>
+    <string name="pass_elevation">Elevação: %.1f°</string>
+    <string name="pass_altitude">Altitude: %d km</string>
+    <string name="pass_empty_list_message">
+        Verifique se os filtros estão corretos e se você selecionou satélites</string>
+    <string name="pass_empty_search_message">Nenhuma passagem futura corresponde à sua busca</string>
+    <string name="pass_error_message">Não há próximas passagens de satélites para exibir</string>
+    <string name="pass_welcome_title">Bem-vindo ao Look4Sat\!</string>
+    <string name="pass_welcome_message">
+        Configure a posição da sua estação via GPS, Lat/Lon ou QTH (Grid) em Ajustes.
+        \n\nAtualize o banco de dados pelo menos uma vez por semana para previsões precisas.</string>
+
+    <!-- AMSAT Status screen -->
+    <string name="nav_amsat">AMSAT</string>
+    <string name="amsat_title">Status de Satélites AMSAT</string>
+    <string name="amsat_refresh">Atualizar</string>
+    <string name="amsat_retry">Tentar novamente</string>
+    <string name="amsat_updated">Atualizado:</string>
+    <string name="amsat_active">Ativo</string>
+    <string name="amsat_tlm">TLM/Beacon</string>
+    <string name="amsat_not_heard">Sem sinal</string>
+    <string name="amsat_conflict">Conflitante</string>
+    <string name="amsat_name">Nome</string>
+    <string name="amsat_load_failed">Falha ao carregar - verifique a rede e tente novamente</string>
+    <string name="amsat_no_reports">Nenhum relato neste período</string>
+    <string name="amsat_close">Fechar</string>
+    <string name="amsat_status_heard">Ouvido (Ativo)</string>
+    <string name="amsat_status_tlm_only">Apenas Telemetria</string>
+    <string name="amsat_status_not_heard">Não Ouvido</string>
+    <string name="amsat_status_crew_active">Tripulação Ativa</string>
+    <string name="amsat_upload">Enviar</string>
+    <string name="amsat_upload_back">Voltar</string>
+    <string name="amsat_upload_report">Enviar relato à AMSAT</string>
+    <string name="amsat_upload_status">Status</string>
+    <string name="amsat_upload_callsign">Indicativo</string>
+    <string name="amsat_upload_grid">Grid QTH</string>
+    <string name="amsat_upload_time_now">Horário: UTC atual %s</string>
+    <string name="amsat_upload_submit">Enviar para AMSAT</string>
+    <string name="amsat_upload_confirm">Confirmar</string>
+    <string name="amsat_upload_confirm_title">Confirmar envio à AMSAT</string>
+    <string name="amsat_upload_confirm_message">Este relato público será enviado à AMSAT.\nSatélite: %1$s\nStatus: %2$s\nIndicativo: %3$s\nGrid: %4$s</string>
+    <string name="amsat_upload_grid_none">Não informado</string>
+    <string name="amsat_upload_success">Relato enviado com sucesso</string>
+    <string name="amsat_upload_failed">Falha no envio: %s</string>
+    <string name="amsat_upload_callsign_required">O indicativo de chamada é obrigatório</string>
+    <string name="amsat_upload_grid_invalid">O Grid deve ser um localizador Maidenhead de 4 ou 6 caracteres</string>
+    <string name="amsat_upload_active">Ativo</string>
+    <string name="amsat_upload_tlm">TLM/Beacon</string>
+    <string name="amsat_upload_not_heard">Não Ouvido</string>
+    <string name="amsat_upload_crew_active">Tripulação Ativa</string>
+
+    <!-- Radar screen -->
+    <string name="radar_tab_transceivers">Transceptores</string>
+    <string name="radar_tab_calculator">Calculadora</string>
+    <string name="sky_ar_button">Sky AR</string>
+    <string name="sky_ar_radar_2d">Radar 2D</string>
+    <string name="sky_ar_fullscreen">Tela Cheia</string>
+    <string name="sky_ar_close">Fechar</string>
+    <string name="sky_ar_camera_on">Câmera ON</string>
+    <string name="sky_ar_camera_off">Domo Céu</string>
+    <string name="sky_ar_mount_sight">Luneta (Em Pé)</string>
+    <string name="sky_ar_mount_boom">Deitado no Boom</string>
+    <string name="sky_ar_locked">NA MIRA!</string>
+    <string name="sky_ar_below_horizon">Abaixo do horizonte</string>
+    <string name="sky_ar_zenith">Zênite</string>
+    <string name="sky_ar_pinch_hint">Pinça ajusta zoom (FOV) · Toque na frequência p/ alternar</string>
+    <string name="sky_ar_pol_roll">Pol %1$+d°</string>
+    <string name="radar_back">Voltar</string>
+    <string name="radar_notify">Notificar</string>
+    <string name="radar_az_text">Azimute</string>
+    <string name="radar_el_text">Elevação</string>
+    <string name="radar_alt_text">Altitude</string>
+    <string name="radar_dist_text">Distância</string>
+    <string name="radar_eclipsed">Eclipsado</string>
+    <string name="radar_downlink">Downlink (RX)</string>
+    <string name="radar_uplink">Uplink (TX)</string>
+    <string name="radar_no_data">Este satélite não possui transceptores cadastrados</string>
+    <string name="radar_add">Agendar</string>
+    <string name="radar_data">Transceptores do satélite:</string>
+    <string name="radar_inverted">Invertido: %s</string>
+    <string name="radar_mode">Modo: %s</string>
+    <string name="radar_string_no">Não</string>
+    <string name="radar_string_yes">Sim</string>
+    <string name="radar_visible">Visível (Sol)</string>
+    <string name="radar_doppler_tx_hint">Freq. TX (MHz)</string>
+    <string name="radar_doppler_rx_hint">Freq. RX (MHz)</string>
+    <string name="radar_doppler_offset_hint">Desvio (kHz)</string>
+
+    <!-- Radar screen (CAT control / SSTV) -->
+    <string name="radar_connect">Conectar</string>
+    <string name="radar_disconnect">Desconectar</string>
+    <string name="radar_off">Desl.</string>
+    <string name="radar_stop">Parar</string>
+    <string name="radar_track">Rastrear</string>
+    <string name="radar_tx_base">TX Base: </string>
+
+    <!-- SSTV screen -->
+    <string name="sstv_grant_permission">Conceder permissão</string>
+    <string name="sstv_image_saved">Imagem salva na galeria</string>
+    <string name="sstv_image_save_failed">Falha ao salvar imagem</string>
+    <string name="sstv_storage_permission_denied">A permissão de armazenamento é necessária para salvar imagens. Se negada permanentemente, ative nas configurações do app.</string>
+    <string name="sstv_listening">Escutando sinal…</string>
+    <string name="sstv_mic_permission">Acesso ao microfone necessário</string>
+    <string name="sstv_mode_format">Modo: %s</string>
+    <string name="sstv_mode_title">Modo SSTV</string>
+    <string name="sstv_no_signal">Sem sinal</string>
+    <string name="sstv_no_transceiver">Nenhum transceptor selecionado</string>
+    <string name="sstv_rx_format">RX: %s Hz</string>
+
+    <!-- Map screen -->
+    <string name="map_prev">Ant.</string>
+    <string name="map_next">Próx.</string>
+    <string name="map_azimuth">Azimute: %.1f°</string>
+    <string name="map_elevation">Elevação: %.1f°</string>
+    <string name="map_altitude">Altitude: %.0f km</string>
+    <string name="map_distance">Distância: %.0f km</string>
+    <string name="map_latitude">Latitude: %.1f°</string>
+    <string name="map_longitude">Longitude: %.1f°</string>
+    <string name="map_phase">Fase: %.1f°</string>
+    <string name="map_eclipsed">Eclipsado</string>
+    <string name="map_period">Período: %.0f min</string>
+    <string name="map_velocity">Velocidade: %.2f km/s</string>
+    <string name="map_visibility">Visibilidade: %s</string>
+    <string name="map_visible">Visível</string>
+
+    <!-- Settings screen -->
+    <string name="prefs_donate_title">Apoiar projeto</string>
+    <string name="prefs_privacy_title">Política de Privacidade</string>
+
+    <string name="settings_paired_devices">Dispositivos Bluetooth pareados:</string>
+    <string name="settings_split_mode">Modo Split (apenas IC-705)</string>
+    <string name="prefs_lat_prefix">Lat: %s°</string>
+    <string name="prefs_lon_prefix">Lon: %s°</string>
+    <string name="prefs_qth_prefix">QTH: %s</string>
+
+    <string name="prefs_updated_title">Atualizado: %s</string>
+    <string name="prefs_updated_time">d MMM yyyy - HH:mm:ss</string>
+
+    <string name="prefs_loc_title">Posição da estação</string>
+    <string name="prefs_loc_gps_title">GPS</string>
+    <string name="prefs_loc_gps_error">Verifique as permissões de localização</string>
+    <string name="prefs_loc_input_title">Manual</string>
+    <string name="prefs_loc_input_error">Coordenadas inválidas</string>
+    <string name="prefs_loc_qth_title">Grid QTH</string>
+    <string name="prefs_loc_qth_error">Localizador QTH inválido</string>
+    <string name="prefs_loc_success">Posição da estação atualizada com sucesso</string>
+    <string name="prefs_station_title">Coordenadas da estação</string>
+    <string name="prefs_station_lat_text">Latitude da estação</string>
+    <string name="prefs_station_lon_text">Longitude da estação</string>
+    <string name="prefs_locator_title">Localizador Grid QTH</string>
+    <string name="prefs_locator_text">Definir posição pelo Grid Maidenhead</string>
+
+    <string name="prefs_data_title">Dados orbitais e de rádio</string>
+    <string name="prefs_data_entries">Satélites: %s</string>
+    <string name="prefs_data_radios">Transceptores: %s</string>
+    <string name="prefs_data_update">Atualizar</string>
+    <string name="prefs_data_import">Importar</string>
+    <string name="prefs_data_clear">Limpar</string>
+    <string name="prefs_data_clear_success">Dados limpos com sucesso</string>
+    <string name="prefs_data_update_success">Atualização concluída com sucesso</string>
+    <string name="prefs_data_import_satellites_error">Nenhum satélite importado. Selecione um arquivo TLE/3LE (.txt) ou OMM (.csv) válido.</string>
+    <string name="prefs_data_import_transceivers_error">Nenhum transceptor importado. Selecione um arquivo SatNOGS (.json) válido.</string>
+
+    <string name="prefs_data_sources_title">Fontes de dados</string>
+    <string name="prefs_data_sources_restore">Restaurar fontes padrão</string>
+    <string name="prefs_data_sources_sat_title">Dados de satélites</string>
+    <string name="prefs_data_sources_transceivers_title">Dados de transceptores</string>
+    <string name="prefs_data_sources_sat_hint">A fonte do topo tem prioridade nos nomes dos satélites</string>
+    <string name="prefs_data_sources_transceivers_hint">A fonte do topo tem prioridade nos dados de frequências</string>
+
+    <string name="prefs_data_output_title">Saída de dados (Rotator / CAT)</string>
+    <string name="prefs_net_output">Rede</string>
+    <string name="prefs_bt_output">Bluetooth</string>
+    <string name="prefs_cat_output">CAT</string>
+
+    <!-- Radio Control -->
+    <string name="nav_radiocontrol">Controle de Rádio</string>
+    <string name="rc_settings_title">Controle CAT</string>
+    <string name="rc_radio_model">Modelo do Rádio</string>
+    <string name="rc_tx_device_hint">Endereço BT de TX</string>
+    <string name="rc_rx_device_hint">Endereço BT de RX</string>
+    <string name="rc_tx_name_hint">Nome do Rádio TX</string>
+    <string name="rc_rx_name_hint">Nome do Rádio RX</string>
+    <string name="rc_enable_switch">Ativar CAT</string>
+
+    <string name="prefs_net_title">Saída via Rede (UDP/TCP)</string>
+    <string name="prefs_net_rotator_switch">Ativar saída de rotor</string>
+    <string name="prefs_net_rotator_address_hint">IP:Porta</string>
+    <string name="prefs_net_rotator_format_hint">Formato</string>
+    <string name="prefs_net_frequency_switch">Ativar saída de frequência</string>
+    <string name="prefs_net_frequency_address_hint">IP:Porta</string>
+    <string name="prefs_net_frequency_format_hint">Formato</string>
+
+    <string name="prefs_bt_title">Saída via Bluetooth</string>
+    <string name="prefs_bt_rotator_switch">Ativar saída de rotor</string>
+    <string name="prefs_bt_rotator_device_hint">ID do dispositivo</string>
+    <string name="prefs_bt_rotator_output_hint">Formato</string>
+    <string name="prefs_bt_frequency_switch">Ativar saída de frequência</string>
+    <string name="prefs_bt_frequency_device_hint">ID do dispositivo</string>
+    <string name="prefs_bt_frequency_output_hint">Formato</string>
+    <string name="prefs_bt_perm_error">Verifique a permissão de Bluetooth</string>
+    <string name="prefs_net_perm_error">Verifique a permissão de Rede</string>
+
+    <string name="prefs_other_title">Outros ajustes</string>
+    <string name="prefs_other_switch_utc">Horário UTC</string>
+    <string name="prefs_other_switch_update">Atualização automática</string>
+    <string name="prefs_other_switch_sweep">Varredura do radar</string>
+    <string name="prefs_other_switch_sensors">Sensores (Bússola/Giro)</string>
+    <string name="prefs_other_switch_night_mode">Filtro noturno</string>
+    <string name="prefs_other_switch_light_theme">Tema claro</string>
+    <string name="prefs_other_compass_offset_az">Ajuste fino da bússola (azimute)</string>
+    <string name="prefs_other_compass_offset_elev">Ajuste fino da bússola (elevação)</string>
+
+    <string name="prefs_highlight_title">Destaque por elevação</string>
+    <string name="prefs_highlight_low">Baixa &lt; %1$d°</string>
+    <string name="prefs_highlight_mid">Média %1$d–%2$d°</string>
+    <string name="prefs_highlight_high">Alta &gt; %1$d°</string>
+
+    <string name="prefs_outro_title">Agradecimentos especiais a</string>
+    <string name="prefs_outro_license">Este aplicativo é fornecido sem garantias (GPLv3)</string>
+
+    <!-- Main screen -->
+    <string name="tracking_format">Rastreando: %s</string>
+
+</resources>

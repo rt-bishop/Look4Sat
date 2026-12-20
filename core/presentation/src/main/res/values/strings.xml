@@ -108,6 +108,22 @@
     <string name="amsat_upload_crew_active">Crew Active</string>
 
     <!-- Radar screen -->
+    <string name="radar_tab_transceivers">Transceivers</string>
+    <string name="radar_tab_calculator">Calculator</string>
+    <string name="radar_tab_sstv" translatable="false">SSTV</string>
+    <string name="sky_ar_button">Sky AR</string>
+    <string name="sky_ar_radar_2d">2D Radar</string>
+    <string name="sky_ar_fullscreen">Full Sky</string>
+    <string name="sky_ar_close">Close</string>
+    <string name="sky_ar_camera_on">Camera ON</string>
+    <string name="sky_ar_camera_off">Sky Dome</string>
+    <string name="sky_ar_mount_sight">Sight (Upright)</string>
+    <string name="sky_ar_mount_boom">Flat on Boom</string>
+    <string name="sky_ar_locked">ON TARGET</string>
+    <string name="sky_ar_below_horizon">Below horizon</string>
+    <string name="sky_ar_zenith">Zenith</string>
+    <string name="sky_ar_pinch_hint">Pinch to calibrate FOV · Tap radio pill to cycle</string>
+    <string name="sky_ar_pol_roll">Pol %1$+d°</string>
     <string name="radar_back">Back</string>
     <string name="radar_notify">Notify</string>
     <string name="radar_az_text">Azimuth</string>

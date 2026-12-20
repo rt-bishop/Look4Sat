@@ -104,7 +104,6 @@ private fun statusColorOf(statusText: String): Color {
 /** Localize AMSAT API status text for the current locale; falls back to the raw text. */
 @Composable
 private fun statusTextOf(statusText: String): String {
-    if (Locale.getDefault().language != Locale.CHINESE.language) return statusText
     return when (statusText.lowercase()) {
         "heard" -> stringResource(R.string.amsat_status_heard)
         "telemetry only" -> stringResource(R.string.amsat_status_tlm_only)

@@ -91,6 +91,9 @@ class RadarViewModel(
             orientationValues = sensorsRepo.sensorData.value,
             shouldShowSweep = settingsRepo.otherSettings.value.stateOfSweep,
             shouldUseCompass = settingsRepo.otherSettings.value.stateOfSensors,
+            magDeclination = magDeclination,
+            compassOffsetAz = compassOffset,
+            compassOffsetEl = compassOffsetElev,
             sstv = SstvSubState(selectedMode = settingsRepo.otherSettings.value.sstvMode)
         )
     )
@@ -136,7 +139,9 @@ class RadarViewModel(
                         isUtc = settings.stateOfUtc,
                         shouldShowSweep = settings.stateOfSweep,
                         shouldUseCompass = settings.stateOfSensors,
-                        shouldFlipRadar = settings.radarCompassOffsetElev < 0f
+                        shouldFlipRadar = settings.radarCompassOffsetElev < 0f,
+                        compassOffsetAz = compassOffset,
+                        compassOffsetEl = compassOffsetElev
                     )
                 }
                 // Reactively wire sensor hardware to the compass setting
@@ -154,6 +159,7 @@ class RadarViewModel(
                 if (stationPos != newPos) {
                     stationPos = newPos
                     magDeclination = sensorsRepo.getMagDeclination(stationPos)
+                    _uiState.update { it.copy(magDeclination = magDeclination) }
                     lastCelestialUpdateMs = 0L // force celestial recompute on next tick
                     val pass = _uiState.value.currentPass ?: return@collect
                     if (!pass.isDeepSpace) {
