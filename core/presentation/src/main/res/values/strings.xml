@@ -108,6 +108,9 @@
     <string name="amsat_upload_crew_active">Crew Active</string>
 
     <!-- Radar screen -->
+    <string name="radar_tab_transceivers">Transceivers</string>
+    <string name="radar_tab_calculator">Calculator</string>
+    <string name="radar_tab_sstv" translatable="false">SSTV</string>
     <string name="radar_back">Back</string>
     <string name="radar_notify">Notify</string>
     <string name="radar_az_text">Azimuth</string>
