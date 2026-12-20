@@ -79,10 +79,10 @@ import com.rtbishop.look4sat.core.presentation.layoutPadding
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-private enum class RadarPage(val title: String) {
-    Transceivers("Transceivers"),
-    Calculator("Calculator"),
-    Sstv("SSTV")
+private enum class RadarPage(val titleRes: Int) {
+    Transceivers(R.string.radar_tab_transceivers),
+    Calculator(R.string.radar_tab_calculator),
+    Sstv(R.string.radar_tab_sstv)
 }
 
 @Composable
@@ -218,7 +218,7 @@ private fun PagerCard(
                     Tab(
                         selected = selectedTabIndex == index,
                         onClick = { coroutineScope.launch { pagerState.animateScrollToPage(index) } },
-                        text = { Text(text = page.title, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                        text = { Text(text = stringResource(page.titleRes), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     )
                 }
             }
