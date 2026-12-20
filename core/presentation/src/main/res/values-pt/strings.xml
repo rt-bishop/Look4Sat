@@ -92,6 +92,19 @@
     <!-- Radar screen -->
     <string name="radar_tab_transceivers">Transceptores</string>
     <string name="radar_tab_calculator">Calculadora</string>
+    <string name="sky_ar_button">Sky AR</string>
+    <string name="sky_ar_radar_2d">Radar 2D</string>
+    <string name="sky_ar_fullscreen">Tela Cheia</string>
+    <string name="sky_ar_close">Fechar</string>
+    <string name="sky_ar_camera_on">Câmera ON</string>
+    <string name="sky_ar_camera_off">Domo Céu</string>
+    <string name="sky_ar_mount_sight">Luneta (Em Pé)</string>
+    <string name="sky_ar_mount_boom">Deitado no Boom</string>
+    <string name="sky_ar_locked">NA MIRA!</string>
+    <string name="sky_ar_below_horizon">Abaixo do horizonte</string>
+    <string name="sky_ar_zenith">Zênite</string>
+    <string name="sky_ar_pinch_hint">Pinça ajusta zoom (FOV) · Toque na frequência p/ alternar</string>
+    <string name="sky_ar_pol_roll">Pol %1$+d°</string>
     <string name="radar_back">Voltar</string>
     <string name="radar_notify">Notificar</string>
     <string name="radar_az_text">Azimute</string>

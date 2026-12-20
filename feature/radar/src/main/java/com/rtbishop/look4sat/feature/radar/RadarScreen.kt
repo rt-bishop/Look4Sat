@@ -28,7 +28,10 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,10 +52,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -146,8 +154,17 @@ private fun RadarScreen(
     requestSaveImage: () -> Unit
 ) {
     val upcomingPass = uiState.currentPass ?: getDefaultPass()
+    var isInlineSkyAr by rememberSaveable { mutableStateOf(false) }
+    var isFullSkyAr by rememberSaveable { mutableStateOf(false) }
     val addToCalendar: () -> Unit = {
         uiState.currentPass?.let { onAction(RadarAction.AddToCalendar(it.name, it.aosTime, it.losTime)) }
+    }
+    if (isFullSkyAr) {
+        SkyArFullDialog(
+            uiState = uiState,
+            onAction = onAction,
+            onDismiss = { isFullSkyAr = false }
+        )
     }
     Column(
         modifier = Modifier
@@ -161,6 +178,7 @@ private fun RadarScreen(
             TopBar {
                 IconCard(action = navigateUp, resId = R.drawable.ic_back)
                 TimerRow(timeString = uiState.currentTime, isTimeAos = uiState.isTimeAos)
+                IconCard(action = { isFullSkyAr = true }, resId = R.drawable.ic_camera_ar)
                 IconCard(action = addToCalendar, resId = R.drawable.ic_calendar)
             }
             TopBar { NextPassRow(pass = upcomingPass, timeNow = timeNow) }
@@ -169,15 +187,30 @@ private fun RadarScreen(
                 IconCard(action = navigateUp, resId = R.drawable.ic_back)
                 TimerRow(timeString = uiState.currentTime, isTimeAos = uiState.isTimeAos)
                 NextPassRow(pass = upcomingPass, timeNow = timeNow, modifier = Modifier.weight(1f))
+                IconCard(action = { isFullSkyAr = true }, resId = R.drawable.ic_camera_ar)
                 IconCard(action = addToCalendar, resId = R.drawable.ic_calendar)
             }
         }
         if (isVertical) {
-            RadarCard(uiState, Modifier.weight(1f))
+            RadarCard(
+                uiState = uiState,
+                isSkyAr = isInlineSkyAr,
+                onToggleSkyAr = { isInlineSkyAr = !isInlineSkyAr },
+                onOpenFullSkyAr = { isFullSkyAr = true },
+                onAction = onAction,
+                modifier = Modifier.weight(1f)
+            )
             PagerCard(uiState, onAction, requestMicPermission, requestSaveImage, Modifier.weight(1f))
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                RadarCard(uiState, Modifier.weight(1f))
+                RadarCard(
+                    uiState = uiState,
+                    isSkyAr = isInlineSkyAr,
+                    onToggleSkyAr = { isInlineSkyAr = !isInlineSkyAr },
+                    onOpenFullSkyAr = { isFullSkyAr = true },
+                    onAction = onAction,
+                    modifier = Modifier.weight(1f)
+                )
                 PagerCard(uiState, onAction, requestMicPermission, requestSaveImage, Modifier.weight(1f))
             }
         }
@@ -254,7 +287,14 @@ private fun PagerCard(
 }
 
 @Composable
-private fun RadarCard(uiState: RadarState, modifier: Modifier = Modifier) {
+private fun RadarCard(
+    uiState: RadarState,
+    isSkyAr: Boolean,
+    onToggleSkyAr: () -> Unit,
+    onOpenFullSkyAr: () -> Unit,
+    onAction: (RadarAction) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val satellitePos = uiState.orbitalPos
     val shouldAnimateBorder = satellitePos?.aboveHorizon == true && satellitePos.eclipsed
     // Always call these composables unconditionally — conditional composable calls violate
@@ -277,12 +317,20 @@ private fun RadarCard(uiState: RadarState, modifier: Modifier = Modifier) {
         )
     } else Modifier
     ElevatedCard(modifier = modifier.then(borderModifier)) {
-        Box(contentAlignment = Alignment.Center) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
             val position = uiState.orbitalPos
             if (position == null) {
                 ElevatedCard(modifier = Modifier.fillMaxSize()) {
                     EmptyListCard(message = "")
                 }
+            } else if (isSkyAr) {
+                SkyCameraArContent(
+                    uiState = uiState,
+                    isFullScreen = false,
+                    onAction = onAction,
+                    onToggleFullScreen = onOpenFullSkyAr,
+                    modifier = Modifier.fillMaxSize()
+                )
             } else {
                 RadarViewCompose(
                     item = position,
@@ -296,6 +344,30 @@ private fun RadarCard(uiState: RadarState, modifier: Modifier = Modifier) {
                     moonPosition = uiState.moonPosition,
                 )
                 PositionOverlay(position)
+            }
+            if (position != null) {
+                Box(
+                    modifier = Modifier
+                        .align(
+                            if (isSkyAr) Alignment.BottomCenter else Alignment.TopCenter
+                        )
+                        .padding(vertical = 5.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(Color(0xCC0F172A))
+                        .border(1.dp, Color(0x6638BDF8), RoundedCornerShape(999.dp))
+                        .clickable(onClick = onToggleSkyAr)
+                        .padding(horizontal = 11.dp, vertical = 4.dp)
+                ) {
+                    Text(
+                        text = if (isSkyAr) {
+                            stringResource(R.string.sky_ar_radar_2d)
+                        } else {
+                            stringResource(R.string.sky_ar_button)
+                        },
+                        color = Color.White,
+                        fontSize = 11.5.sp
+                    )
+                }
             }
         }
     }
