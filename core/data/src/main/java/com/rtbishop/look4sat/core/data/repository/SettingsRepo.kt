@@ -99,17 +99,22 @@ class SettingsRepo(
     private val keySatellitesUrlsEnabled = "satellitesUrlsEnabled"
     private val keyTransceiversUrlsEnabled = "transceiversUrlsEnabled"
     private val keySettingsVersion = "settingsVersion"
+    private val sourcesOrderChangedVersion = 447
     private val separatorComma = ","
     private val separatorUrl = "\n"
 
     init {
-        // The meaning of the data source order changed, so the stored lists are dropped and the defaults
-        // are applied again. The update timestamp is cleared as well, to refresh the migrated data
-        // on the first launch instead of waiting up to 48 hours for the automatic update.
-        if (preferences.getInt(keySettingsVersion, 0) < appVersionCode) {
+        val storedVersion = preferences.getInt(keySettingsVersion, 0)
+        if (storedVersion < appVersionCode) {
             preferences.edit {
-                listOf(keyShouldSeeWhatsNew, keySatellitesUrls, keyTransceiversUrls, keyUpdateTimestamp)
-                    .forEach { key -> remove(key) }
+                remove(keyShouldSeeWhatsNew)
+                // The meaning of the data source order changed in 4.4.7, so lists stored by older versions
+                // are dropped and the defaults are applied again. The update timestamp is cleared as well,
+                // to refresh the migrated data on the first launch instead of waiting up to 48 hours
+                // for the automatic update.
+                if (storedVersion < sourcesOrderChangedVersion) {
+                    listOf(keySatellitesUrls, keyTransceiversUrls, keyUpdateTimestamp).forEach { key -> remove(key) }
+                }
                 putInt(keySettingsVersion, appVersionCode.toInt())
             }
         }
