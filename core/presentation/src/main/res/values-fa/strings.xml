@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Commmon -->
+    <string name="btn_accept">پذیرفتن</string>
+    <string name="btn_cancel">لغو</string>
+    <string name="empty_list_message">داده‌ای برای نمایش وجود ندارد</string>
+
+    <!-- Navigation -->
+    <string name="nav_sat">ماهواره‌ها</string>
+    <string name="nav_pass">گذرها</string>
+    <string name="nav_radar">رادار</string>
+    <string name="nav_map">نقشه</string>
+    <string name="nav_prefs">تنظیمات</string>
+
+    <!-- Satellites screen -->
+    <string name="sat_type_hint">حالت‌ها: %s</string>
+    <string name="sat_type_title">انتخاب حالت‌ها</string>
+    <string name="sat_search_hint">شناسه - نام</string>
+    <string name="sat_search_clear">پاک کردن</string>
+    <string name="sat_clear_all">پاک کردن همه</string>
+    <string name="sat_select_all">انتخاب همه</string>
+    <string name="sat_group_selected">انتخاب‌شده</string>
+    <string name="sat_group_available">موجود</string>
+    <string name="sat_group_selected_count">انتخاب‌شده (%1$d)</string>
+    <string name="sat_group_available_count">موجود (%1$d)</string>
+    <string name="sat_empty_list_message">"مطمئن شوید عبارت جستجو درست است و پایگاه داده به‌روز شده است"</string>
+    <string name="sat_warning_title">هشدار\!</string>
+    <string name="sat_warning_message">بیش از 9000 ماهواره در این برنامه فهرست شده است. ردیابی هم‌زمان همهٔ آن‌ها منطقی نیست.\n\nهمیشه سعی کنید با جستجو و انتخابگر حالت‌ها، فهرست را به ماهواره‌هایی که برایتان مهم‌اند محدود کنید.</string>
+
+    <!-- Passes screen -->
+    <string name="pass_filter_title">فیلتر گذرها</string>
+    <string name="pass_filter_elev">کمینهٔ ارتفاع زاویه‌ای</string>
+    <string name="pass_filter_hours">بازهٔ زمانی پیش رو</string>
+    <string name="pass_filter_aos_time">بازهٔ AOS</string>
+    <string name="pass_filter_invert_time">معکوس کردن بازهٔ AOS</string>
+    <string name="pass_filter_deep_space">فضای عمیق (دورهٔ مداری &gt;225 دقیقه)</string>
+    <string name="pass_modes_title">انتخاب حالت‌ها</string>
+    <string name="pass_elevation">ارتفاع زاویه‌ای: %.1f°</string>
+    <string name="pass_altitude">ارتفاع: %d km</string>
+    <string name="pass_empty_list_message">مطمئن شوید فیلترها درست‌اند و ماهواره انتخاب کرده‌اید</string>
+    <string name="pass_empty_search_message">هیچ گذر پیش رویی با جستجوی شما مطابقت ندارد</string>
+    <string name="pass_error_message">هیچ گذر پیش رویی برای نمایش وجود ندارد</string>
+    <string name="pass_welcome_title">به Look4Sat خوش آمدید\!</string>
+    <string name="pass_welcome_message">حتماً موقعیت خود را با GPS، طول و عرض جغرافیایی یا QTH در تنظیمات تعیین کنید.\n\nبرای پیش‌بینی دقیق، پایگاه داده را دست‌کم هفته‌ای یک بار به‌روزرسانی کنید.</string>
+
+    <!-- AMSAT Status screen -->
+    <string name="nav_amsat">AMSAT</string>
+    <string name="amsat_title">وضعیت ماهواره‌ها در AMSAT</string>
+    <string name="amsat_refresh">تازه‌سازی</string>
+    <string name="amsat_retry">تلاش دوباره</string>
+    <string name="amsat_updated">به‌روزرسانی:</string>
+    <string name="amsat_active">فعال</string>
+    <string name="amsat_tlm">تله‌متری/بیکن</string>
+    <string name="amsat_not_heard">شنیده نشده</string>
+    <string name="amsat_conflict">متناقض</string>
+    <string name="amsat_name">نام</string>
+    <string name="amsat_load_failed">بارگذاری ناموفق بود - شبکه را بررسی و دوباره تلاش کنید</string>
+    <string name="amsat_no_reports">برای این بازه گزارشی وجود ندارد</string>
+    <string name="amsat_close">بستن</string>
+    <string name="amsat_status_heard">شنیده شده</string>
+    <string name="amsat_status_tlm_only">فقط تله‌متری</string>
+    <string name="amsat_status_not_heard">شنیده نشده</string>
+    <string name="amsat_status_crew_active">خدمه فعال</string>
+    <string name="amsat_upload">ارسال</string>
+    <string name="amsat_upload_back">بازگشت</string>
+    <string name="amsat_upload_report">ارسال گزارش به AMSAT</string>
+    <string name="amsat_upload_status">وضعیت</string>
+    <string name="amsat_upload_callsign">نشانهٔ خطاب</string>
+    <string name="amsat_upload_grid">گرید</string>
+    <string name="amsat_upload_time_now">زمان: UTC فعلی %s</string>
+    <string name="amsat_upload_submit">ارسال به AMSAT</string>
+    <string name="amsat_upload_confirm">ارسال</string>
+    <string name="amsat_upload_confirm_title">تأیید ارسال به AMSAT</string>
+    <string name="amsat_upload_confirm_message">این گزارش عمومی به AMSAT ارسال می‌شود.\nماهواره: %1$s\nوضعیت: %2$s\nنشانهٔ خطاب: %3$s\nگرید: %4$s</string>
+    <string name="amsat_upload_grid_none">وارد نشده</string>
+    <string name="amsat_upload_success">گزارش ارسال شد</string>
+    <string name="amsat_upload_failed">ارسال ناموفق بود: %s</string>
+    <string name="amsat_upload_callsign_required">وارد کردن نشانهٔ خطاب الزامی است</string>
+    <string name="amsat_upload_grid_invalid">گرید باید یک مکان‌یاب Maidenhead با 4 یا 6 نویسه باشد</string>
+    <string name="amsat_upload_active">فعال</string>
+    <string name="amsat_upload_tlm">تله‌متری/بیکن</string>
+    <string name="amsat_upload_not_heard">شنیده نشده</string>
+    <string name="amsat_upload_crew_active">خدمه فعال</string>
+
+    <!-- Radar screen -->
+    <string name="radar_back">بازگشت</string>
+    <string name="radar_notify">اعلان</string>
+    <string name="radar_az_text">سمت</string>
+    <string name="radar_el_text">ارتفاع زاویه‌ای</string>
+    <string name="radar_alt_text">ارتفاع</string>
+    <string name="radar_dist_text">فاصله</string>
+    <string name="radar_eclipsed">در سایهٔ زمین</string>
+    <string name="radar_downlink">فروسو</string>
+    <string name="radar_uplink">فراسو</string>
+    <string name="radar_no_data">این ماهواره فرستنده‌گیرنده ندارد</string>
+    <string name="radar_add">افزودن</string>
+    <string name="radar_data">فرستنده‌گیرنده‌های ماهواره:</string>
+    <string name="radar_inverted">معکوس: %s</string>
+    <string name="radar_mode">حالت: %s</string>
+    <string name="radar_string_no">خیر</string>
+    <string name="radar_string_yes">بله</string>
+    <string name="radar_visible">نمایان</string>
+    <string name="radar_doppler_tx_hint">فرکانس TX را وارد کنید (MHz)</string>
+    <string name="radar_doppler_rx_hint">فرکانس RX را وارد کنید (MHz)</string>
+    <string name="radar_doppler_offset_hint">انحراف (kHz)</string>
+
+    <!-- Radar screen (CAT control / SSTV) -->
+    <string name="radar_connect">اتصال</string>
+    <string name="radar_disconnect">قطع اتصال</string>
+    <string name="radar_off">خاموش</string>
+    <string name="radar_stop">توقف</string>
+    <string name="radar_track">ردیابی</string>
+    <string name="radar_tx_base">پایهٔ TX: </string>
+
+    <!-- SSTV screen -->
+    <string name="sstv_grant_permission">دادن مجوز</string>
+    <string name="sstv_image_saved">تصویر ذخیره شد</string>
+    <string name="sstv_image_save_failed">ذخیرهٔ تصویر ناموفق بود</string>
+    <string name="sstv_storage_permission_denied">برای ذخیرهٔ تصویر، مجوز حافظه لازم است. اگر آن را برای همیشه رد کرده‌اید، در تنظیمات برنامه فعالش کنید.</string>
+    <string name="sstv_listening">در حال شنیدن…</string>
+    <string name="sstv_mic_permission">دسترسی به میکروفون لازم است</string>
+    <string name="sstv_mode_format">حالت: %s</string>
+    <string name="sstv_mode_title">حالت SSTV</string>
+    <string name="sstv_no_signal">سیگنالی نیست</string>
+    <string name="sstv_no_transceiver">فرستنده‌گیرنده‌ای انتخاب نشده است</string>
+    <string name="sstv_rx_format">دریافت: %s Hz</string>
+
+    <!-- Map screen -->
+    <string name="map_prev">قبلی</string>
+    <string name="map_next">بعدی</string>
+    <string name="map_azimuth">سمت: %.1f°</string>
+    <string name="map_elevation">ارتفاع زاویه‌ای: %.1f°</string>
+    <string name="map_altitude">ارتفاع: %.0f km</string>
+    <string name="map_distance">فاصله: %.0f km</string>
+    <string name="map_latitude">عرض جغرافیایی: %.1f°</string>
+    <string name="map_longitude">طول جغرافیایی: %.1f°</string>
+    <string name="map_phase">فاز: %.1f°</string>
+    <string name="map_eclipsed">در سایهٔ زمین</string>
+    <string name="map_period">دورهٔ مداری: %.0f دقیقه</string>
+    <string name="map_velocity">سرعت: %.2f km/s</string>
+    <string name="map_visibility">نمایانی: %s</string>
+    <string name="map_visible">نمایان</string>
+
+    <!-- Settings screen -->
+    <string name="prefs_donate_title">حمایت مالی</string>
+    <string name="prefs_privacy_title">سیاست حریم خصوصی</string>
+
+    <string name="settings_paired_devices">دستگاه‌های بلوتوث جفت‌شده:</string>
+    <string name="settings_split_mode">حالت Split (فقط IC-705)</string>
+    <string name="prefs_lat_prefix">عرض: %s°</string>
+    <string name="prefs_lon_prefix">طول: %s°</string>
+    <string name="prefs_qth_prefix">مکان‌یاب QTH: %s</string>
+
+    <string name="prefs_updated_title">به‌روزرسانی: %s</string>
+    <string name="prefs_updated_time">d MMM yyyy - HH:mm:ss</string>
+
+    <string name="prefs_loc_title">موقعیت ایستگاه</string>
+    <string name="prefs_loc_gps_title">GPS</string>
+    <string name="prefs_loc_gps_error">مجوز موقعیت مکانی را بررسی کنید</string>
+    <string name="prefs_loc_input_title">ورود دستی</string>
+    <string name="prefs_loc_input_error">موقعیت واردشده نامعتبر است</string>
+    <string name="prefs_loc_qth_title">QTH</string>
+    <string name="prefs_loc_qth_error">مکان‌یاب QTH نامعتبر است</string>
+    <string name="prefs_loc_success">موقعیت با موفقیت به‌روزرسانی شد</string>
+    <string name="prefs_station_title">موقعیت ایستگاه</string>
+    <string name="prefs_station_lat_text">عرض جغرافیایی ایستگاه</string>
+    <string name="prefs_station_lon_text">طول جغرافیایی ایستگاه</string>
+    <string name="prefs_locator_title">مکان‌یاب QTH</string>
+    <string name="prefs_locator_text">تعیین موقعیت با مکان‌یاب</string>
+
+    <string name="prefs_data_title">داده‌های ماهواره</string>
+    <string name="prefs_data_entries">ماهواره‌ها: %s</string>
+    <string name="prefs_data_radios">فرستنده‌گیرنده‌ها: %s</string>
+    <string name="prefs_data_update">به‌روزرسانی</string>
+    <string name="prefs_data_import">وارد کردن</string>
+    <string name="prefs_data_clear">پاک کردن</string>
+    <string name="prefs_data_clear_success">داده‌ها با موفقیت پاک شدند</string>
+    <string name="prefs_data_update_success">به‌روزرسانی با موفقیت انجام شد</string>
+    <string name="prefs_data_import_satellites_error">هیچ ماهواره‌ای وارد نشد. یک فایل معتبر TLE/3LE (.txt) یا OMM (.csv) انتخاب کنید.</string>
+    <string name="prefs_data_import_transceivers_error">هیچ فرستنده‌گیرنده‌ای وارد نشد. یک فایل معتبر SatNOGS (.json) انتخاب کنید.</string>
+
+    <string name="prefs_data_sources_title">منابع داده</string>
+    <string name="prefs_data_sources_restore">بازیابی منابع پیش‌فرض</string>
+    <string name="prefs_data_sources_sat_title">داده‌های ماهواره‌ها</string>
+    <string name="prefs_data_sources_transceivers_title">داده‌های فرستنده‌گیرنده‌ها</string>
+    <string name="prefs_data_sources_sat_hint">منبع با بالاترین اولویت، نام ماهواره‌ها را تعیین می‌کند</string>
+    <string name="prefs_data_sources_transceivers_hint">منبع با بالاترین اولویت، دادهٔ فرستنده‌گیرنده‌ها را تعیین می‌کند</string>
+
+    <string name="prefs_data_output_title">خروجی داده</string>
+    <string name="prefs_net_output">شبکه</string>
+    <string name="prefs_bt_output">بلوتوث</string>
+    <string name="prefs_cat_output">CAT</string>
+
+    <!-- Radio Control -->
+    <string name="nav_radiocontrol">کنترل رادیو</string>
+    <string name="rc_settings_title">کنترل CAT</string>
+    <string name="rc_radio_model">مدل رادیو</string>
+    <string name="rc_tx_device_hint">نشانی بلوتوث TX</string>
+    <string name="rc_rx_device_hint">نشانی بلوتوث RX</string>
+    <string name="rc_tx_name_hint">نام رادیوی TX</string>
+    <string name="rc_rx_name_hint">نام رادیوی RX</string>
+    <string name="rc_enable_switch">فعال کردن CAT</string>
+
+    <string name="prefs_net_title">خروجی شبکه</string>
+    <string name="prefs_net_rotator_switch">فعال کردن خروجی چرخش</string>
+    <string name="prefs_net_rotator_address_hint">IP:Port</string>
+    <string name="prefs_net_rotator_format_hint">قالب</string>
+    <string name="prefs_net_frequency_switch">فعال کردن خروجی فرکانس</string>
+    <string name="prefs_net_frequency_address_hint">IP:Port</string>
+    <string name="prefs_net_frequency_format_hint">قالب</string>
+
+    <string name="prefs_bt_title">خروجی بلوتوث</string>
+    <string name="prefs_bt_rotator_switch">فعال کردن خروجی چرخش</string>
+    <string name="prefs_bt_rotator_device_hint">شناسهٔ دستگاه</string>
+    <string name="prefs_bt_rotator_output_hint">قالب</string>
+    <string name="prefs_bt_frequency_switch">فعال کردن خروجی فرکانس</string>
+    <string name="prefs_bt_frequency_device_hint">شناسهٔ دستگاه</string>
+    <string name="prefs_bt_frequency_output_hint">قالب</string>
+    <string name="prefs_bt_perm_error">مجوز بلوتوث را بررسی کنید</string>
+    <string name="prefs_net_perm_error">مجوز شبکه را بررسی کنید</string>
+
+    <string name="prefs_other_title">سایر</string>
+    <string name="prefs_other_switch_utc">زمان UTC</string>
+    <string name="prefs_other_switch_update">به‌روزرسانی خودکار</string>
+    <string name="prefs_other_switch_sweep">جاروب رادار</string>
+    <string name="prefs_other_switch_sensors">حسگرها</string>
+    <string name="prefs_other_switch_night_mode">فیلتر شب</string>
+    <string name="prefs_other_switch_light_theme">پوستهٔ روشن</string>
+    <string name="prefs_other_compass_offset_az">انحراف قطب‌نما (سمت)</string>
+    <string name="prefs_other_compass_offset_elev">انحراف قطب‌نما (ارتفاع زاویه‌ای)</string>
+
+    <string name="prefs_highlight_title">برجسته‌سازی ارتفاع زاویه‌ای</string>
+    <string name="prefs_highlight_low">کم &lt; %1$d°</string>
+    <string name="prefs_highlight_mid">متوسط %1$d–%2$d°</string>
+    <string name="prefs_highlight_high">زیاد &gt; %1$d°</string>
+
+    <string name="prefs_outro_title">با سپاس از</string>
+    <string name="prefs_outro_license">این برنامه هیچ ضمانتی ندارد</string>
+
+    <!-- Main screen -->
+    <string name="tracking_format">ردیابی: %s</string>
+
+</resources>
