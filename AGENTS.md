@@ -62,7 +62,7 @@ no tracking, no network required after initial data download.
 - **OSMDroid** for map rendering
 - **Kotlin Serialization** for navigation args and parsing
 - **Coroutines** + `StateFlow` for async/reactive patterns
-- **Localization**: 7 languages (en, es, ru, si, tr, uk, zh)
+- **Localization**: 8 languages (en, es, fa, ru, si, tr, uk, zh)
 
 ## Data Formats & Migration
 
