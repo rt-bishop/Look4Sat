@@ -27,12 +27,18 @@ class QthConverterTest {
     fun `Given valid QTH returns correct POS`() {
         var result = qthToPosition("io91VL39FX")
         assert(result?.latitude == 51.4792 && result.longitude == -0.2083)
+        result = qthToPosition("io91VL39")
+        assert(result?.latitude == 51.4792 && result.longitude == -0.2083)
         result = qthToPosition("gf15vc")
         assert(result?.latitude == -34.8958 && result.longitude == -56.2083)
     }
 
     @Test
     fun `Given invalid QTH returns null`() {
+        assert(qthToPosition("AA00aaZZZZZZZZ") == null)
+        assert(qthToPosition("IO91VLxyz") == null)
+        assert(qthToPosition("JO01aa!!!") == null)
+        assert(qthToPosition("SA00aa") == null)
         assert(qthToPosition("ZZ00zz") == null)
         assert(qthToPosition("JN58") == null)
     }

@@ -20,14 +20,13 @@ package com.rtbishop.look4sat.core.domain.utility
 import com.rtbishop.look4sat.core.domain.predict.GeoPos
 
 fun qthToPosition(locator: String): GeoPos? {
-    val trimmedQth = locator.take(6)
-    if (!isValidLocator(trimmedQth)) return null
-    val lonFirst = (trimmedQth[0].uppercaseChar().code - 65) * 20
-    val latFirst = (trimmedQth[1].uppercaseChar().code - 65) * 10
-    val lonSecond = trimmedQth[2].toString().toInt() * 2
-    val latSecond = trimmedQth[3].toString().toInt()
-    val lonThird = (((trimmedQth[4].lowercaseChar().code - 97) / 12.0) + (1.0 / 24.0)) - 180
-    val latThird = (((trimmedQth[5].lowercaseChar().code - 97) / 24.0) + (1.0 / 48.0)) - 90
+    if (!isValidLocator(locator)) return null
+    val lonFirst = (locator[0].uppercaseChar().code - 65) * 20
+    val latFirst = (locator[1].uppercaseChar().code - 65) * 10
+    val lonSecond = locator[2].toString().toInt() * 2
+    val latSecond = locator[3].toString().toInt()
+    val lonThird = (((locator[4].lowercaseChar().code - 97) / 12.0) + (1.0 / 24.0)) - 180
+    val latThird = (((locator[5].lowercaseChar().code - 97) / 24.0) + (1.0 / 48.0)) - 90
     val longitude = (lonFirst + lonSecond + lonThird).round(4)
     val latitude = (latFirst + latSecond + latThird).round(4)
     return GeoPos(latitude, longitude)
@@ -51,5 +50,5 @@ private fun isValidPosition(lat: Double, lon: Double): Boolean {
 }
 
 private fun isValidLocator(locator: String): Boolean {
-    return locator.matches("[a-xA-X][a-xA-X]\\d\\d[a-xA-X][a-xA-X]".toRegex())
+    return locator.matches("[A-Ra-r]{2}[0-9]{2}[A-Xa-x]{2}([0-9]{2}([A-Xa-x]{2})?)?".toRegex())
 }
