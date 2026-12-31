@@ -91,7 +91,9 @@ fun NavRoot(deeplink: String? = null) {
     LaunchedEffect(deeplink) {
         deeplink?.let { rootBackStack.add(deeplinkResolver.resolve(it)) }
     }
-    val navigateBack: () -> Unit = { rootBackStack.removeLastOrNull() }
+    val navigateBack: () -> Unit = {
+        if (rootBackStack.size > 1) rootBackStack.removeLastOrNull()
+    }
     val navigateToRadar: () -> Unit = { rootBackStack.add(RadarDestination) }
     // Incoming screen slides in from the right, outgoing drifts left at 1/3 speed (API35+ style)
     val pushTransition = slideInHorizontally(tween(300)) { it } togetherWith
@@ -146,7 +148,9 @@ private fun MainScreen(navigateToRadar: () -> Unit = {}) {
 
     val backStack = rememberNavBackStack(Screen.Passes)
     val currentKey = backStack.lastOrNull()
-    val navigateBack: () -> Unit = { backStack.removeLastOrNull() }
+    val navigateBack: () -> Unit = {
+        if (backStack.size > 1) backStack.removeLastOrNull()
+    }
     val fadeTransition = fadeIn(animationSpec = tween(300)) togetherWith
         fadeOut(animationSpec = tween(300))
     val navItems =
